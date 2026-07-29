@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-950 antialiased;
+}
+
+.dark body {
+  @apply bg-slate-950 text-slate-100;
+}
+
+::selection {
+  @apply bg-sky-300 text-slate-950;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.bg-gradient-soft {
+  background-image: radial-gradient(circle at top left, rgba(56, 189, 248, 0.16), transparent 32%), radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.12), transparent 28%);
+}
+
+.card-surface {
+  @apply bg-white/95 border border-slate-200/70 dark:bg-slate-900/95 dark:border-slate-700/70 shadow-soft rounded-3xl;
+}
+
+/* Animated gradient hero background */
+.bg-gradient-xy {
+  background: linear-gradient(
+    45deg,
+    #ef4444 0%,      /* Red */
+    #eab308 20%,     /* Yellow */
+    #22c55e 40%,     /* Green */
+    #3b82f6 60%,     /* Blue */
+    #ef4444 80%,     /* Red again for smooth loop */
+    #eab308 100%
+  );
+  background-size: 400% 400%;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  25% {
+    background-position: 100% 0%;
+  }
+  50% {
+    background-position: 100% 100%;
+  }
+  75% {
+    background-position: 0% 100%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animate-gradient {
+  animation: gradient 12s ease infinite;
+}
